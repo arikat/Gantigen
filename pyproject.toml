@@ -1,0 +1,59 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gantigen"
+version = "0.2.0"
+description = "Structure-aware and dynamics-aware antibody generation via Conditional WGAN-GP"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+authors = [
+    {name = "gantigen contributors"},
+]
+keywords = ["antibody", "GAN", "protein", "deep-learning", "drug-design"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: Bio-Informatics",
+]
+
+dependencies = [
+    "torch>=2.0",
+    "numpy>=1.24",
+    "pandas>=2.0",
+    "biopython>=1.81",
+    "transformers>=4.30",
+    "click>=8.1",
+    "h5py>=3.9",
+    "faiss-cpu>=1.7",
+    "tqdm>=4.65",
+    "requests>=2.31",
+    "scipy>=1.11",
+    "abnumber>=0.3",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.4",
+    "pytest-cov>=4.1",
+]
+dynamics = [
+    "prody>=2.4",            # Normal mode analysis
+    "networkx>=3.1",         # Graph construction
+    "python-louvain>=0.16",  # Community detection
+    "scikit-learn>=1.3",     # Spectral clustering
+]
+
+[project.scripts]
+gantigen = "gantigen.cli:cli"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-v --tb=short"

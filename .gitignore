@@ -1,0 +1,21 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.eggs/
+*.egg
+.pytest_cache/
+.tox/
+*.so
+
+# Data and model files
+data/
+*.h5
+*.hdf5
+*.pt
+*.pdb
+*.cif
+
+
+.env
